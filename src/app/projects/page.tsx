@@ -7,7 +7,8 @@ import {
   ExternalLink, 
   Github, 
   Sparkles, 
-  Rocket
+  Rocket,
+  Download
 } from "lucide-react";
 
 interface Project {
@@ -19,11 +20,29 @@ interface Project {
   tech: string[];
   image?: string;
   liveUrl?: string;
+  downloadUrl?: string;
   githubUrl?: string;
   featured?: boolean;
 }
 
 const projects: Project[] = [
+  {
+    id: "playsync-saas",
+    title: "PlaySync — SaaS Platform & Desktop App",
+    category: "Full-Stack Projects",
+    featured: true,
+    description:
+      "SaaS platform and Windows desktop app for PlayStation lounges and gaming cafés that automates sessions, subscription billing, customer tracking, and day-to-day operations.",
+    highlights: [
+      "Windows desktop app built with Electron, shipped through versioned GitHub releases with automatic updates.",
+      "Role-based access control (Owner / Manager / Staff) with real-time analytics dashboard.",
+      "Session management, workflow automation, and custom billing modules.",
+      "Deployed on Linux VPS infrastructure with domain, SSL, and automated deployment pipelines."
+    ],
+    tech: ["React.js", "Node.js", "Express.js", "Electron", "SaaS", "RBAC", "VPS", "CI/CD"],
+    downloadUrl: "https://github.com/alikhaled3/playsync-desktop-releases/releases/latest",
+    githubUrl: "https://github.com/alikhaled3/playsync-desktop-releases",
+  },
   {
     id: "service-hub-health",
     title: "Service Hub Health",
@@ -39,21 +58,6 @@ const projects: Project[] = [
     ],
     tech: ["Next.js", "React.js", "Node.js", "Express.js", "REST APIs", "Tailwind CSS"],
     liveUrl: "https://service-hub.health/",
-    githubUrl: "https://github.com/alikhaled3",
-  },
-  {
-    id: "playsync-saas",
-    title: "PlaySync — SaaS Platform",
-    category: "Full-Stack Projects",
-    featured: true,
-    description:
-      "SaaS platform designed for PlayStation lounges and gaming cafés to automate sessions, subscription billing, customer tracking, and operations.",
-    highlights: [
-      "Role-based access control (Owner / Manager / Staff) with real-time analytics dashboard.",
-      "Session management, workflow automation, and custom billing modules.",
-      "Deployed on Linux VPS infrastructure with domain, SSL, and automated deployment pipelines."
-    ],
-    tech: ["React.js", "Node.js", "Express.js", "SaaS", "RBAC", "VPS", "CI/CD"],
     githubUrl: "https://github.com/alikhaled3",
   },
   {
@@ -364,6 +368,18 @@ export default function ProjectsPage() {
                       >
                         <span>Live Site</span>
                         <ExternalLink size={13} />
+                      </a>
+                    )}
+
+                    {!project.liveUrl && project.downloadUrl && (
+                      <a
+                        href={project.downloadUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition shadow"
+                      >
+                        <span>Download</span>
+                        <Download size={13} />
                       </a>
                     )}
                   </div>
