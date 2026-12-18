@@ -186,7 +186,10 @@ export const MarqueeBlock = forwardRef<HTMLDivElement, MarqueeProps>(
       }
     }
 
-    const uniqueId = React.useId().replace(/:/g, "");
+    // Built from the props the CSS depends on, not React.useId: the same name on
+    // server and client, so hydration never sees two different class names.
+    // Marquees with the same settings share one set of rules, which is harmless.
+    const uniqueId = `${isVertical ? "v" : "h"}${isReverse ? "r" : "f"}${focusOnHover ? "1" : "0"}`;
     const softRef = useSoftPause(pauseOnHover);
     const setRef = useCallback(
       (el: HTMLDivElement | null) => {
