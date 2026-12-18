@@ -5,10 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "export": "next build && next export",
-    "deploy": "gh-pages -d out"
+    "start": "npx serve out",
+    "lint": "eslint"
   },
   "homepage": "https://alikhaled3.github.io/ali-portfolio-next",
   "dependencies": {

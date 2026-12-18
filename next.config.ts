@@ -1,11 +1,14 @@
 /** @type {import('next').NextConfig} */
+// Hosted on GitHub Pages at https://alikhaled3.github.io/ali-portfolio-next,
+// so production builds are a static export served under the repo's path.
 const isProd = process.env.NODE_ENV === 'production';
-const isVercel = process.env.VERCEL === '1';
-const isGitHubPages = !isVercel && isProd;
+const basePath = isProd ? '/ali-portfolio-next' : '';
 
 module.exports = {
-  // Remove static export on Vercel
-  output: isGitHubPages ? 'export' : undefined,
-  basePath: isGitHubPages ? '/ali-portfolio-next' : '',
-  assetPrefix: isGitHubPages ? '/ali-portfolio-next/' : '',
+  output: 'export',
+  basePath,
+  trailingSlash: true,
+  images: { unoptimized: true },
+  // Read by src/lib/asset.ts to prefix files from /public.
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };

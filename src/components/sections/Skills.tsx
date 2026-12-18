@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 
 import { motion } from "framer-motion";
 import { MarqueeBlock, MarqueeLogo } from "@/components/ui/avara-marquee";
@@ -97,7 +98,7 @@ const PRACTICES = ["System design", "Web app security (OWASP Top 10)", "Code rev
 const ALL = GROUPS.flatMap((g) => g.skills).filter((s, i, a) => a.findIndex((t) => t.icon === s.icon) === i);
 
 const logo = (s: Skill, className = "") => (
-  <img src={`/skills/${s.icon}.svg`} alt="" className={`${className} ${s.dark ? "dark:invert" : ""}`} />
+  <img src={asset(`/skills/${s.icon}.svg`)} alt="" className={`${className} ${s.dark ? "dark:invert" : ""}`} />
 );
 
 /** A single strip of every logo, for the bottom of the hero. No heading: it is a hint, not a section. */

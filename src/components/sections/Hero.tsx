@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -87,7 +88,7 @@ export default function Hero() {
                 </span>
               </Link>
               <a
-                href="/Ali_Khaled_CV.pdf"
+                href={asset("/Ali_Khaled_CV.pdf")}
                 download="Ali_Khaled_CV.pdf"
                 className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition"
               >

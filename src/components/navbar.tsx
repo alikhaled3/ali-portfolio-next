@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 
 import { useTheme } from "next-themes";
 import { Moon, Sun, Menu, X, Download } from "lucide-react";
@@ -63,7 +64,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-1">
             {themeButton}
             <a
-              href="/Ali_Khaled_CV.pdf"
+              href={asset("/Ali_Khaled_CV.pdf")}
               download="Ali_Khaled_CV.pdf"
               className="inline-flex items-center gap-2 rounded-full bg-blue-600 hover:bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-500/25 transition"
             >
@@ -93,7 +94,7 @@ export default function Navbar() {
               </Link>
             ))}
             <a
-              href="/Ali_Khaled_CV.pdf"
+              href={asset("/Ali_Khaled_CV.pdf")}
               download="Ali_Khaled_CV.pdf"
               onClick={() => setOpen(false)}
               className="mt-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 hover:bg-blue-700 py-3 text-base font-semibold text-white transition"

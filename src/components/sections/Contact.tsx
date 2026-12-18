@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 
 import { motion } from "framer-motion";
 import { Mail, MapPin, Linkedin, Github, Instagram, Download, ArrowUpRight } from "lucide-react";
@@ -52,7 +53,7 @@ export default function ContactForm() {
           <a href="https://github.com/alikhaled3" target="_blank" rel="noopener noreferrer" className={secondary}>
             <Github size={18} /> GitHub <ArrowUpRight size={14} />
           </a>
-          <a href="/Ali_Khaled_CV.pdf" download="Ali_Khaled_CV.pdf" className={secondary}>
+          <a href={asset("/Ali_Khaled_CV.pdf")} download="Ali_Khaled_CV.pdf" className={secondary}>
             <Download size={18} /> Download CV
           </a>
         </div>

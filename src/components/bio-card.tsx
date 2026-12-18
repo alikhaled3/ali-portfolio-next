@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -22,7 +23,7 @@ type Row = { title: string; sub: string; href: string; icon: React.ReactNode; ex
 
 const rows: Row[] = [
   { title: "Message me on WhatsApp", sub: "+20 106 838 0630", href: WHATSAPP, icon: <WhatsAppIcon size={22} />, external: true },
-  { title: "Download my CV", sub: "PDF, ready to share", href: "/Ali_Khaled_CV.pdf", icon: <Download size={22} />, download: "Ali_Khaled_CV.pdf" },
+  { title: "Download my CV", sub: "PDF, ready to share", href: asset("/Ali_Khaled_CV.pdf"), icon: <Download size={22} />, download: "Ali_Khaled_CV.pdf" },
   { title: "See my projects", sub: "Live apps and source code", href: "/projects", icon: <FolderOpen size={22} /> },
 ];
 

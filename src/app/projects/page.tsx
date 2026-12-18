@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -40,7 +41,7 @@ const projects: Project[] = [
       "Deployed on Linux VPS infrastructure with domain, SSL, and automated deployment pipelines."
     ],
     tech: ["React.js", "Node.js", "Express.js", "Electron", "SaaS", "RBAC", "VPS", "CI/CD"],
-    image: "/projects-images/playsync.png",
+    image: asset("/projects-images/playsync.png"),
     downloadUrl: "https://github.com/alikhaled3/playsync-desktop-releases/releases/latest",
     githubUrl: "https://github.com/alikhaled3/playsync-desktop-releases",
   },
@@ -49,7 +50,7 @@ const projects: Project[] = [
     title: "Deskmate — AI Employees for Business WhatsApp",
     category: "Full-Stack Projects",
     featured: true,
-    image: "/projects-images/deskmate.png",
+    image: asset("/projects-images/deskmate.png"),
     description:
       "Platform that runs AI employees on a business's existing WhatsApp number, answering customers around the clock in Arabic and English, with one-click handover to staff. Built end to end as the sole developer.",
     highlights: [
@@ -65,7 +66,7 @@ const projects: Project[] = [
     title: "Codra — Web Development Studio",
     category: "Full-Stack Projects",
     featured: true,
-    image: "/projects-images/codra.png",
+    image: asset("/projects-images/codra.png"),
     description:
       "Co-founded web studio building custom websites, e-commerce stores, booking systems, client portals and business dashboards for clients in Egypt and the GCC, in Arabic and English with right-to-left support.",
     highlights: [
@@ -81,7 +82,7 @@ const projects: Project[] = [
     title: "Service Hub Health",
     category: "Full-Stack Projects",
     featured: true,
-    image: "/projects-images/service-hub.health.png",
+    image: asset("/projects-images/service-hub.health.png"),
     description:
       "Full-stack healthcare service hub platform enabling patients and healthcare providers to manage medical services, consultations, and digital care workflows.",
     highlights: [
@@ -98,7 +99,7 @@ const projects: Project[] = [
     title: "Santino Hotel Booking Platform",
     category: "Full-Stack Projects",
     featured: true,
-    image: "/projects-images/santino.jpg",
+    image: asset("/projects-images/santino.jpg"),
     description:
       "Full-stack hotel booking engine & reservation dashboard for Santino Hotel (Ogiko Marketing Agency). Features room availability tracking and automated booking confirmations.",
     highlights: [
@@ -115,7 +116,7 @@ const projects: Project[] = [
     title: "IOS Hospitality Booking Engine",
     category: "Full-Stack Projects",
     featured: true,
-    image: "/projects-images/ioshospitality.com_.png",
+    image: asset("/projects-images/ioshospitality.com_.png"),
     description:
       "Enterprise reservation system built for IOS Hospitality. Handles room availability management, customer records, and multi-property booking tracking.",
     highlights: [
@@ -132,7 +133,7 @@ const projects: Project[] = [
     title: "Avenue Residence Platform",
     category: "Full-Stack Projects",
     featured: true,
-    image: "/projects-images/theavenueresidence.com_.png",
+    image: asset("/projects-images/theavenueresidence.com_.png"),
     description:
       "Modern luxury hotel & residence booking platform featuring responsive UI, automated email notifications, and room availability management.",
     highlights: [
@@ -149,7 +150,7 @@ const projects: Project[] = [
     title: "E-Commerce App — FreshCart",
     category: "Full-Stack Projects",
     featured: true,
-    image: "/projects-images/freshcart..png",
+    image: asset("/projects-images/freshcart..png"),
     description:
       "Fully functional e-commerce storefront with product listings, category search, cart management, and checkout flow.",
     highlights: [
@@ -166,7 +167,7 @@ const projects: Project[] = [
     title: "Movie Reviews App — Cinéma",
     category: "Frontend Apps",
     featured: false,
-    image: "/projects-images/cinmaScope.png",
+    image: asset("/projects-images/cinmaScope.png"),
     description:
       "Movie discovery app integrating a public movie API to fetch and display real-time film data with instant search and category filters.",
     highlights: [
@@ -183,7 +184,7 @@ const projects: Project[] = [
     title: "Food Recipes App — Yummy",
     category: "Frontend Apps",
     featured: false,
-    image: "/projects-images/yummy .png",
+    image: asset("/projects-images/yummy .png"),
     description:
       "Responsive culinary recipe finder application with category filtering, detailed recipe step views, and dynamic ingredient search.",
     highlights: [
@@ -200,7 +201,7 @@ const projects: Project[] = [
     title: "Game Reviews App",
     category: "Frontend Apps",
     featured: false,
-    image: "/projects-images/game.png",
+    image: asset("/projects-images/game.png"),
     description:
       "Video game review platform fetching live data from a gaming API with rating displays, release details, and genre-based filtering.",
     highlights: [
@@ -217,7 +218,7 @@ const projects: Project[] = [
     title: "Real-Time Weather App",
     category: "Frontend Apps",
     featured: false,
-    image: "/projects-images/wether.app.png",
+    image: asset("/projects-images/wether.app.png"),
     description:
       "Real-time weather dashboard with automatic browser geolocation support and 5-day atmospheric forecast metrics.",
     highlights: [

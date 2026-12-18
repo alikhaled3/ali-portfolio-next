@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -25,7 +26,7 @@ const projects: Project[] = [
     desc: "AI employees that answer customers on a business's own WhatsApp number in Arabic and English, with a live inbox and one-click handover to staff. Built end to end, alone.",
     art: "aurora",
     seed: 3,
-    image: "/projects-images/deskmate.png",
+    image: asset("/projects-images/deskmate.png"),
     live: "https://askdeskmate.online/",
   },
   {
@@ -34,7 +35,7 @@ const projects: Project[] = [
     desc: "My own SaaS for PlayStation lounges: live sessions, bookings, cashier and shifts, staff roles and reports, with offline sync and a self-updating Windows app.",
     art: "ember",
     seed: 11,
-    image: "/projects-images/playsync.png",
+    image: asset("/projects-images/playsync.png"),
     download: "https://github.com/alikhaled3/playsync-desktop-releases/releases/latest",
     github: "https://github.com/alikhaled3/playsync-desktop-releases",
   },
@@ -44,7 +45,7 @@ const projects: Project[] = [
     desc: "The studio I co-founded: websites, stores, booking systems and dashboards for clients in Egypt and the GCC, in Arabic and English.",
     art: "dusk",
     seed: 5,
-    image: "/projects-images/codra.png",
+    image: asset("/projects-images/codra.png"),
     live: "https://codra.online/",
   },
   {
@@ -53,7 +54,7 @@ const projects: Project[] = [
     desc: "Patients book discounted MRI, CT, ultrasound and lab tests, with secure APIs for bookings and service listings.",
     art: "glacier",
     seed: 7,
-    image: "/projects-images/service-hub.health.png",
+    image: asset("/projects-images/service-hub.health.png"),
     live: "https://service-hub.health/",
     github: "https://github.com/alikhaled3",
   },
@@ -63,7 +64,7 @@ const projects: Project[] = [
     desc: "Hotel booking engine with live room availability, end-to-end booking, confirmation emails and a staff dashboard.",
     art: "verdant",
     seed: 9,
-    image: "/projects-images/santino.jpg",
+    image: asset("/projects-images/santino.jpg"),
     live: "https://thesantinohotel.com/",
   },
   {
@@ -72,7 +73,7 @@ const projects: Project[] = [
     desc: "E-commerce storefront with product search, categories, a cart and checkout on a REST API.",
     art: "aurora",
     seed: 21,
-    image: "/projects-images/freshcart..png",
+    image: asset("/projects-images/freshcart..png"),
     live: "https://alikhaled3.github.io/freshcart-v1/",
     github: "https://github.com/alikhaled3/freshcart-v1",
   },
