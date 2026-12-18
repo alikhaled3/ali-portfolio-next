@@ -17,7 +17,6 @@ const GROUPS: Group[] = [
       { name: "Next.js", icon: "nextjs", dark: true },
       { name: "TypeScript", icon: "typescript" },
       { name: "JavaScript", icon: "javascript" },
-      { name: "Tailwind CSS", icon: "tailwindcss" },
     ],
   },
   {
@@ -26,6 +25,7 @@ const GROUPS: Group[] = [
     skills: [
       { name: "Node.js", icon: "nodejs" },
       { name: "Express", icon: "express", dark: true },
+      { name: "REST APIs", icon: "rest-api" },
       { name: "GraphQL", icon: "graphql" },
       { name: "Prisma", icon: "prisma", dark: true },
     ],
@@ -36,6 +36,7 @@ const GROUPS: Group[] = [
     skills: [
       { name: "PostgreSQL", icon: "postgresql" },
       { name: "MySQL", icon: "mysql" },
+      { name: "SQLite", icon: "sqlite" },
       { name: "MongoDB", icon: "mongodb" },
       { name: "Supabase", icon: "supabase-icon" },
     ],
@@ -45,7 +46,10 @@ const GROUPS: Group[] = [
     note: "Deploying and running apps in production.",
     skills: [
       { name: "Docker", icon: "docker-icon" },
+      { name: "Managed VPS", icon: "vps-server" },
       { name: "Linux", icon: "linux-tux" },
+      { name: "Nginx", icon: "nginx" },
+      { name: "Cloudflare", icon: "cloudflare-icon" },
       { name: "Git", icon: "git-icon" },
       { name: "GitHub", icon: "github-icon", dark: true },
     ],
@@ -57,6 +61,14 @@ const GROUPS: Group[] = [
       { name: "Stripe", icon: "stripe" },
       { name: "Shopify", icon: "shopify" },
       { name: "Meta APIs", icon: "meta-icon" },
+    ],
+  },
+  {
+    title: "AI",
+    note: "AI tools I build and ship with every day.",
+    skills: [
+      { name: "Claude", icon: "claude-icon" },
+      { name: "Antigravity", icon: "antigravity" },
     ],
   },
 ];
@@ -101,8 +113,8 @@ export default function Skills() {
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, delay: (i < 2 ? i : i - 2) * 0.08 }}
-            className={`${i < 2 ? "md:col-span-3" : "md:col-span-2"} p-6 md:p-7 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60`}
+            transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
+            className={`md:col-span-3 lg:col-span-2 p-6 md:p-7 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60`}
           >
             <h3 className="text-lg font-semibold">{g.title}</h3>
             <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{g.note}</p>
