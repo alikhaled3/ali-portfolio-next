@@ -18,7 +18,7 @@ export function WhatsAppIcon({ size = 18 }: { size?: number }) {
 }
 
 const secondary =
-  "inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/60 text-sm font-semibold text-gray-800 dark:text-gray-200 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap px-3 sm:px-5 py-3 [&_svg]:shrink-0 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900/60 text-sm font-semibold text-gray-800 dark:text-gray-200 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition";
 
 export default function ContactForm() {
   return (
@@ -28,7 +28,7 @@ export default function ContactForm() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="p-8 md:p-12 rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 shadow-sm text-center"
+        className="p-6 sm:p-8 md:p-12 rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 shadow-sm text-center"
       >
         <h2 className="text-3xl md:text-4xl font-bold mb-4">
           Get In <span className="bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent">Touch</span>
@@ -37,10 +37,10 @@ export default function ContactForm() {
           Open to full-time remote roles. Email me or message me on WhatsApp or LinkedIn, and I&apos;ll reply within a day.
         </p>
 
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-center">
           <a
             href={MAILTO}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-lg shadow-blue-500/25 transition"
+            className="col-span-2 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-lg shadow-blue-500/25 transition"
           >
             <Mail size={18} /> Email me
           </a>

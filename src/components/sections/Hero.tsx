@@ -42,7 +42,9 @@ export default function Hero() {
 
   return (
     <>
-      <section className="relative isolate h-[100svh] min-h-[640px] overflow-hidden">
+      {/* full-screen only on wide screens, where the figure fills the space; on phones the stage is
+          as tall as its text, so there is no empty band above the pitch */}
+      <section className="relative isolate overflow-hidden pt-28 sm:pt-32 lg:pt-0 lg:h-[100svh] lg:min-h-[640px]">
         {/* the light the figure stands in */}
         <div
           aria-hidden="true"
@@ -64,7 +66,7 @@ export default function Hero() {
           </motion.div>
         )}
 
-        <div className="pointer-events-none relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 sm:px-10">
+        <div className="pointer-events-none relative mx-auto flex lg:h-full max-w-7xl flex-col justify-end px-6 sm:px-10">
           <div className="pointer-events-auto mb-[clamp(1.5rem,4vw,3rem)] max-w-xl">
             <motion.h1
               {...rise(0.1)}

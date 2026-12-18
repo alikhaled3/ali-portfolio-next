@@ -61,9 +61,9 @@ export default function Scale() {
         className="grid grid-cols-1 sm:grid-cols-3 overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 dark:divide-gray-800"
       >
         {STATS.map((s) => (
-          <div key={s.value} className="flex flex-col-reverse gap-2 p-6 md:p-8">
+          <div key={s.value} className="flex flex-row-reverse items-center justify-end gap-4 px-5 py-4 sm:flex-col-reverse sm:items-start sm:justify-start sm:gap-2 sm:p-6 md:p-8">
             <dt className="text-sm leading-snug text-gray-600 dark:text-gray-400">{s.label}</dt>
-            <dd className="text-4xl md:text-5xl font-extrabold tracking-tight text-blue-600 dark:text-blue-400">{s.value}</dd>
+            <dd className="w-[8.5rem] shrink-0 sm:w-auto text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-blue-600 dark:text-blue-400">{s.value}</dd>
           </div>
         ))}
       </motion.dl>

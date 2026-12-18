@@ -112,7 +112,7 @@ export default function Projects() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-14 justify-items-center mb-14 md:[&>*:nth-child(3)]:col-span-2 xl:[&>*:nth-child(3)]:col-span-1">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-10 md:gap-y-14 justify-items-center mb-14 md:[&>*:nth-child(3)]:col-span-2 xl:[&>*:nth-child(3)]:col-span-1">
         {homeProjects.map((p, i) => (
           <article key={p.label} className="w-[320px] max-w-full">
             <GlassFolder
