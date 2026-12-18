@@ -1,18 +1,20 @@
-import AboutMe from "@/components/sections/About";
 import ContactForm from "@/components/sections/Contact";
 import ExperienceTimeline from "@/components/sections/Experience";
+import GithubActivity from "@/components/sections/GithubActivity";
 import Hero from "@/components/sections/Hero";
 import Projects from "@/components/sections/Project";
+import Process from "@/components/sections/Process";
 import Skills from "@/components/sections/Skills";
 
 export default function Home() {
   return (
     <main>
       <Hero />
-      <AboutMe/>
-      <Skills/>
       <Projects/>
+      <Process/>
+      <Skills/>
       <ExperienceTimeline/>
+      <GithubActivity/>
       <ContactForm />
 
     </main>

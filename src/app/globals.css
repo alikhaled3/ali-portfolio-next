@@ -120,3 +120,22 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ---- first-visit intro (src/components/intro.tsx) ---- */
+.intro-overlay { display: none; }
+html.intro-run:not(.intro-done) .intro-overlay {
+  display: flex; position: fixed; inset: 0; z-index: 60;
+  align-items: center; justify-content: center; padding: 0 1.5rem;
+}
+/* the navbar logo waits while the greeting flies to it */
+html.intro-run:not(.intro-done) [data-intro-target] { opacity: 0; }
+.intro-caret {
+  display: inline-block; width: 0.08em; height: 0.9em; margin-left: 0.06em; vertical-align: -0.08em;
+  background: currentColor; animation: intro-blink 0.9s steps(1) infinite;
+}
+@keyframes intro-blink { 50% { opacity: 0; } }
+
+/* jump links land below the fixed navbar, and glide there unless the visitor asked for less motion */
+html { scroll-padding-top: 5.5rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+

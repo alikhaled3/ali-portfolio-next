@@ -1,112 +1,108 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { Moon, Sun, Menu, X } from "lucide-react";
+import { Moon, Sun, Menu, X, Download } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+// jump links into the home page; "/#…" also works from the other pages
+const navLinks = [
+  { name: "Projects", href: "/#projects" },
+  { name: "Process", href: "/#process" },
+  { name: "Skills", href: "/#skills" },
+  { name: "Experience", href: "/#experience" },
+  { name: "Contact", href: "/#contact" },
+];
+
+const round =
+  "grid size-9 place-items-center rounded-full text-gray-700 dark:text-gray-200 hover:bg-black/5 dark:hover:bg-white/10 transition";
+
+/** A floating, frosted pill: the name on the left, the sections in the middle, theme and CV on the right. */
 export default function Navbar() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
 
   // Prevent hydration mismatch
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "Skills", href: "/skills" },
-    { name: "Work Experience", href: "/experience" },
-    { name: "Real Projects", href: "/projects" },
-  ];
+  const themeButton = (
+    <button onClick={() => setTheme(theme === "light" ? "dark" : "light")} aria-label="Toggle theme" className={round}>
+      {mounted ? (theme === "light" ? <Moon size={17} /> : <Sun size={17} />) : null}
+    </button>
+  );
 
   return (
-    <nav className="fixed top-0 left-0 w-full backdrop-blur-md bg-white/80 dark:bg-gray-900/80 border-b border-gray-200 dark:border-gray-800 z-50 px-6 py-4 transition-colors">
-      <div className="max-w-6xl mx-auto flex items-center justify-between">
-        <Link href="/" className="group flex items-center gap-2">
-          <span className="font-bold text-xl tracking-tight bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent">
-            Ali
-          </span>
-          <span className="text-gray-400 dark:text-gray-500 font-normal text-sm hidden sm:inline">
-            | Full-stack Developer
-          </span>
-        </Link>
+    <nav className="fixed inset-x-0 top-4 z-50 px-4">
+      <div className="mx-auto max-w-3xl">
+        <div className="flex items-center justify-between gap-2 rounded-full border border-black/10 dark:border-white/10 bg-white/70 dark:bg-gray-900/55 backdrop-blur-xl shadow-lg shadow-black/5 dark:shadow-black/30 py-2 pl-5 pr-2">
+          <Link href="/" className="shrink-0">
+            <span
+              data-intro-target
+              className="font-bold text-xl tracking-tight bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent"
+            >
+              Ali
+            </span>
+          </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => {
-            const isActive = pathname === link.href;
-            return (
+          {/* Desktop */}
+          <div className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors hover:text-blue-600 dark:hover:text-blue-400 ${
-                  isActive
-                    ? "text-blue-600 dark:text-blue-400 font-semibold"
-                    : "text-gray-600 dark:text-gray-300"
-                }`}
+                className="rounded-full px-3.5 py-2 text-[15px] font-semibold text-gray-700 dark:text-gray-200 hover:bg-black/5 dark:hover:bg-white/10 transition"
               >
                 {link.name}
               </Link>
-            );
-          })}
+            ))}
+          </div>
 
-          <button
-            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-            aria-label="Toggle theme"
-            className="p-2 rounded-xl border border-gray-200 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-          >
-            {mounted ? (theme === "light" ? <Moon size={18} /> : <Sun size={18} />) : null}
-          </button>
+          <div className="hidden md:flex items-center gap-1">
+            {themeButton}
+            <a
+              href="/Ali_Khaled_CV.pdf"
+              download="Ali_Khaled_CV.pdf"
+              className="inline-flex items-center gap-2 rounded-full bg-blue-600 hover:bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-blue-500/25 transition"
+            >
+              <Download size={15} /> CV
+            </a>
+          </div>
+
+          {/* Mobile */}
+          <div className="flex items-center gap-1 md:hidden">
+            {themeButton}
+            <button onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} className={round}>
+              {open ? <X size={19} /> : <Menu size={19} />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile controls */}
-        <div className="flex items-center gap-3 md:hidden">
-          <button
-            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-            aria-label="Toggle theme"
-            className="p-2 rounded-xl border border-gray-200 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-          >
-            {mounted ? (theme === "light" ? <Moon size={18} /> : <Sun size={18} />) : null}
-          </button>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-            className="p-2 rounded-xl border border-gray-200 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
+        {open && (
+          <div className="md:hidden mt-2 rounded-3xl border border-black/10 dark:border-white/10 bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl shadow-lg p-2 flex flex-col">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="rounded-2xl px-4 py-3 text-base font-semibold text-gray-800 dark:text-gray-100 hover:bg-black/5 dark:hover:bg-white/10 transition"
+              >
+                {link.name}
+              </Link>
+            ))}
+            <a
+              href="/Ali_Khaled_CV.pdf"
+              download="Ali_Khaled_CV.pdf"
+              onClick={() => setOpen(false)}
+              className="mt-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 hover:bg-blue-700 py-3 text-base font-semibold text-white transition"
+            >
+              <Download size={18} /> Download CV
+            </a>
+          </div>
+        )}
       </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden mt-4 pt-4 border-t border-gray-200 dark:border-gray-800 flex flex-col gap-3 pb-2">
-          {navLinks.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`px-3 py-2 rounded-lg text-base font-medium transition-colors ${
-                  isActive
-                    ? "bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-semibold"
-                    : "text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
-                }`}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
-        </div>
-      )}
     </nav>
   );
 }
-

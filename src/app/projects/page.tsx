@@ -7,7 +7,8 @@ import {
   ExternalLink, 
   Github, 
   Sparkles, 
-  Rocket
+  Rocket,
+  Download
 } from "lucide-react";
 
 interface Project {
@@ -19,11 +20,62 @@ interface Project {
   tech: string[];
   image?: string;
   liveUrl?: string;
+  downloadUrl?: string;
   githubUrl?: string;
   featured?: boolean;
 }
 
 const projects: Project[] = [
+  {
+    id: "playsync-saas",
+    title: "PlaySync — SaaS Platform & Desktop App",
+    category: "Full-Stack Projects",
+    featured: true,
+    description:
+      "SaaS platform and Windows desktop app for PlayStation lounges and gaming cafés that automates sessions, subscription billing, customer tracking, and day-to-day operations.",
+    highlights: [
+      "Windows desktop app built with Electron, shipped through versioned GitHub releases with automatic updates.",
+      "Role-based access control (Owner / Manager / Staff) with real-time analytics dashboard.",
+      "Session management, workflow automation, and custom billing modules.",
+      "Deployed on Linux VPS infrastructure with domain, SSL, and automated deployment pipelines."
+    ],
+    tech: ["React.js", "Node.js", "Express.js", "Electron", "SaaS", "RBAC", "VPS", "CI/CD"],
+    image: "/projects-images/playsync.png",
+    downloadUrl: "https://github.com/alikhaled3/playsync-desktop-releases/releases/latest",
+    githubUrl: "https://github.com/alikhaled3/playsync-desktop-releases",
+  },
+  {
+    id: "deskmate",
+    title: "Deskmate — AI Employees for Business WhatsApp",
+    category: "Full-Stack Projects",
+    featured: true,
+    image: "/projects-images/deskmate.png",
+    description:
+      "Platform that runs AI employees on a business's existing WhatsApp number, answering customers around the clock in Arabic and English, with one-click handover to staff. Built end to end as the sole developer.",
+    highlights: [
+      "Shared live inbox with one-click human takeover.",
+      "Knowledge base the AI answers from: FAQs, catalogues and policies.",
+      "QR pairing for existing numbers, bilingual message templates, and a live dashboard for chats and credit usage."
+    ],
+    tech: ["Next.js", "Supabase", "PostgreSQL", "Row Level Security", "AI", "WhatsApp", "Vercel"],
+    liveUrl: "https://askdeskmate.online/",
+  },
+  {
+    id: "codra",
+    title: "Codra — Web Development Studio",
+    category: "Full-Stack Projects",
+    featured: true,
+    image: "/projects-images/codra.png",
+    description:
+      "Co-founded web studio building custom websites, e-commerce stores, booking systems, client portals and business dashboards for clients in Egypt and the GCC, in Arabic and English with right-to-left support.",
+    highlights: [
+      "Lead complex web applications from design to launch and ongoing maintenance.",
+      "Performance testing and SEO setup on every launch.",
+      "Bilingual Arabic and English builds with full right-to-left support."
+    ],
+    tech: ["Next.js", "React.js", "TypeScript", "Node.js", "PostgreSQL", "Supabase", "Docker", "NGINX"],
+    liveUrl: "https://codra.online/",
+  },
   {
     id: "service-hub-health",
     title: "Service Hub Health",
@@ -42,26 +94,11 @@ const projects: Project[] = [
     githubUrl: "https://github.com/alikhaled3",
   },
   {
-    id: "playsync-saas",
-    title: "PlaySync — SaaS Platform",
-    category: "Full-Stack Projects",
-    featured: true,
-    description:
-      "SaaS platform designed for PlayStation lounges and gaming cafés to automate sessions, subscription billing, customer tracking, and operations.",
-    highlights: [
-      "Role-based access control (Owner / Manager / Staff) with real-time analytics dashboard.",
-      "Session management, workflow automation, and custom billing modules.",
-      "Deployed on Linux VPS infrastructure with domain, SSL, and automated deployment pipelines."
-    ],
-    tech: ["React.js", "Node.js", "Express.js", "SaaS", "RBAC", "VPS", "CI/CD"],
-    githubUrl: "https://github.com/alikhaled3",
-  },
-  {
     id: "santino-hotel",
     title: "Santino Hotel Booking Platform",
     category: "Full-Stack Projects",
     featured: true,
-    image: "/projects-images/thesantinohotel.com_.png",
+    image: "/projects-images/santino.jpg",
     description:
       "Full-stack hotel booking engine & reservation dashboard for Santino Hotel (Ogiko Marketing Agency). Features room availability tracking and automated booking confirmations.",
     highlights: [
@@ -364,6 +401,18 @@ export default function ProjectsPage() {
                       >
                         <span>Live Site</span>
                         <ExternalLink size={13} />
+                      </a>
+                    )}
+
+                    {!project.liveUrl && project.downloadUrl && (
+                      <a
+                        href={project.downloadUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition shadow"
+                      >
+                        <span>Download</span>
+                        <Download size={13} />
                       </a>
                     )}
                   </div>
