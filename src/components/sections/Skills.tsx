@@ -22,15 +22,12 @@ const GROUPS: Group[] = [
   },
   {
     title: "Backend & APIs",
-    note: "Servers, APIs and the services they connect to.",
+    note: "Servers and APIs, with typed data access.",
     skills: [
       { name: "Node.js", icon: "nodejs" },
       { name: "Express", icon: "express", dark: true },
       { name: "GraphQL", icon: "graphql" },
       { name: "Prisma", icon: "prisma", dark: true },
-      { name: "Stripe", icon: "stripe" },
-      { name: "Meta", icon: "meta-icon" },
-      { name: "Shopify", icon: "shopify" },
     ],
   },
   {
@@ -49,6 +46,17 @@ const GROUPS: Group[] = [
     skills: [
       { name: "Docker", icon: "docker-icon" },
       { name: "Linux", icon: "linux-tux" },
+      { name: "Git", icon: "git-icon" },
+      { name: "GitHub", icon: "github-icon", dark: true },
+    ],
+  },
+  {
+    title: "Integrations",
+    note: "Platforms I connect apps to, not languages or frameworks.",
+    skills: [
+      { name: "Stripe", icon: "stripe" },
+      { name: "Shopify", icon: "shopify" },
+      { name: "Meta APIs", icon: "meta-icon" },
     ],
   },
 ];
@@ -86,15 +94,15 @@ export default function Skills() {
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-6">
         {GROUPS.map((g, i) => (
           <motion.div
             key={g.title}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
-            className="p-6 md:p-7 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60"
+            transition={{ duration: 0.5, delay: (i < 2 ? i : i - 2) * 0.08 }}
+            className={`${i < 2 ? "md:col-span-3" : "md:col-span-2"} p-6 md:p-7 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900/60`}
           >
             <h3 className="text-lg font-semibold">{g.title}</h3>
             <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{g.note}</p>
