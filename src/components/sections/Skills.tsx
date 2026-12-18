@@ -59,16 +59,16 @@ const GROUPS: Group[] = [
     note: "Platforms I connect apps to, not languages or frameworks.",
     skills: [
       { name: "Stripe", icon: "stripe" },
-      { name: "Shopify", icon: "shopify" },
       { name: "Meta APIs", icon: "meta-icon" },
     ],
   },
   {
-    title: "AI",
-    note: "AI tools I build and ship with every day.",
+    title: "AI & Tools",
+    note: "AI tools and platforms I build and ship with every day.",
     skills: [
       { name: "Claude", icon: "claude-icon" },
       { name: "Antigravity", icon: "antigravity" },
+      { name: "Shopify", icon: "shopify" },
     ],
   },
 ];
