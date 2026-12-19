@@ -22,8 +22,8 @@ type Project = {
 const projects: Project[] = [
   {
     label: "Deskmate",
-    stack: "Next.js · Supabase",
-    desc: "AI employees that answer customers on a business's own WhatsApp number in Arabic and English, with a live inbox and one-click handover to staff. Built end to end, alone.",
+    stack: "Next.js · Supabase · Vercel",
+    desc: "AI employees that answer customers on a business's own WhatsApp number in Arabic and English, with a shared live inbox, a knowledge base, QR pairing and one-click handover to staff. Built end to end, alone.",
     art: "aurora",
     seed: 3,
     image: asset("/projects-images/deskmate.png"),

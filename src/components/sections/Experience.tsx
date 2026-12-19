@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ArrowRight, GraduationCap, MapPin } from "lucide-react";
 
 /*
@@ -15,23 +16,37 @@ type Role = {
   period: string;
   current?: boolean;
   location: string;
-  points: string[];
+  points: ReactNode[];
   stack: string[];
 };
+
+function Ext({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-medium text-gray-900 dark:text-white underline decoration-gray-300 dark:decoration-gray-600 underline-offset-2 hover:text-blue-600 hover:decoration-blue-600 dark:hover:text-blue-400 transition-colors"
+    >
+      {children}
+    </a>
+  );
+}
 
 const ROLES: Role[] = [
   {
     role: "Full-Stack Developer",
-    company: "Confidential client, Dubai",
+    company: "Dubai-based company",
     period: "Dec 2023 – Present",
     current: true,
-    location: "Remote",
+    location: "Remote, full-time",
     points: [
-      "Build full-stack features end to end, from planning to production, with React, Next.js, Node.js and Express.",
-      "Implemented role-based access control and Stripe payments.",
-      "Manage the Linux VPS servers the apps run on, with 99%+ uptime.",
+      "Refactored the structure of 6+ production products into reusable components and services, so they are easier to maintain and extend.",
+      "Cut average page load by 35% by optimizing database queries, API response times and frontend rendering.",
+      "Integrate notifications (email, WhatsApp and SMS through Meta and Twilio), finance and HR services, and AI models from OpenAI, Anthropic and Google.",
+      "Run production on Linux VPS servers with Nginx, PM2 and SSL, keeping 99%+ uptime.",
     ],
-    stack: ["React", "Next.js", "Node.js", "Express", "GraphQL", "Linux VPS"],
+    stack: ["React", "Next.js", "Node.js", "Express", "GraphQL", "REST", "Linux VPS"],
   },
   {
     role: "Founder & Developer",
@@ -52,7 +67,11 @@ const ROLES: Role[] = [
     period: "2026",
     location: "Remote",
     points: [
-      "Built three hotel booking platforms: Santino Hotel, IOS Hospitality and Avenue Residence.",
+      <>
+        Built three hotel booking platforms: <Ext href="https://thesantinohotel.com/">Santino Hotel</Ext>,{" "}
+        <Ext href="https://ioshospitality.com/">IOS Hospitality</Ext> and{" "}
+        <Ext href="https://theavenueresidence.com/">Avenue Residence</Ext>.
+      </>,
       "Reservation dashboards, room inventory controls and automatic confirmation emails.",
       "Built Service Hub Health, where patients book MRI, CT, ultrasound and lab tests.",
     ],
@@ -127,8 +146,8 @@ export default function ExperienceTimeline() {
               <p className="mt-0.5 text-sm font-medium text-blue-600 dark:text-blue-400">{r.company}</p>
 
               <ul className="mt-4 space-y-2">
-                {r.points.map((pt) => (
-                  <li key={pt} className="relative pl-4 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                {r.points.map((pt, j) => (
+                  <li key={j} className="relative pl-4 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
                     <span aria-hidden className="absolute left-0 top-[0.6em] size-1.5 rounded-full bg-gray-300 dark:bg-gray-600" />
                     {pt}
                   </li>

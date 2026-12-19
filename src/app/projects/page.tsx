@@ -52,11 +52,13 @@ const projects: Project[] = [
     featured: true,
     image: asset("/projects-images/deskmate.png"),
     description:
-      "Platform that runs AI employees on a business's existing WhatsApp number, answering customers around the clock in Arabic and English, with one-click handover to staff. Built end to end as the sole developer.",
+      "Designed and built, as the only developer, a platform that runs AI employees on a business's existing WhatsApp number, answering customers around the clock in Arabic and English, with one-click handover to staff.",
     highlights: [
-      "Shared live inbox with one-click human takeover.",
+      "Shared live inbox where staff can take over any chat in one click.",
       "Knowledge base the AI answers from: FAQs, catalogues and policies.",
-      "QR pairing for existing numbers, bilingual message templates, and a live dashboard for chats and credit usage."
+      "QR pairing for existing WhatsApp numbers and bilingual message templates.",
+      "Live dashboard for chats and credit usage.",
+      "Built end to end on Next.js and Supabase (PostgreSQL with Row Level Security), deployed on Vercel."
     ],
     tech: ["Next.js", "Supabase", "PostgreSQL", "Row Level Security", "AI", "WhatsApp", "Vercel"],
     liveUrl: "https://askdeskmate.online/",

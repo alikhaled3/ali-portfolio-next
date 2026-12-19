@@ -1,5 +1,7 @@
 "use client";
 
+import type React from "react";
+
 import { motion } from "framer-motion";
 import { 
   Briefcase, 
@@ -18,8 +20,21 @@ interface SubProject {
   title: string;
   agency: string;
   icon: any;
-  bullets: string[];
+  bullets: React.ReactNode[];
   tech: string[];
+}
+
+function Ext({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-medium text-gray-900 dark:text-white underline decoration-gray-300 dark:decoration-gray-600 underline-offset-2 hover:text-blue-600 hover:decoration-blue-600 dark:hover:text-blue-400 transition-colors"
+    >
+      {children}
+    </a>
+  );
 }
 
 const confidentialSubProjects: SubProject[] = [
@@ -28,7 +43,11 @@ const confidentialSubProjects: SubProject[] = [
     agency: "Ogiko Marketing Agency",
     icon: Hotel,
     bullets: [
-      "Developed and maintained 3 hotel booking platforms (Santino Hotel, IOS Hospitality, Avenue) using Next.js, Node.js, SQLite, and REST APIs.",
+      <>
+        Developed and maintained 3 hotel booking platforms (<Ext href="https://thesantinohotel.com/">Santino Hotel</Ext>,{" "}
+        <Ext href="https://ioshospitality.com/">IOS Hospitality</Ext>,{" "}
+        <Ext href="https://theavenueresidence.com/">Avenue</Ext>) using Next.js, Node.js, SQLite, and REST APIs.
+      </>,
       "Built room availability management systems, end-to-end booking workflows, and reservation tracking dashboards handling 1,000+ monthly transactions.",
       "Engineered admin dashboards enabling hotel staff to manage rooms, bookings, customers, and dynamic content without technical assistance.",
       "Implemented automated email notification systems for booking confirmations, reducing manual follow-up by 80%.",
@@ -81,7 +100,7 @@ export default function ExperiencePage() {
           Professional <span className="bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent">Experience</span>
         </h1>
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-base md:text-lg">
-          2+ years of hands-on experience engineering scalable, high-performance web applications across the complete SDLC.
+          3 years of hands-on experience engineering scalable, high-performance web applications across the complete SDLC.
         </p>
       </motion.div>
 
@@ -100,7 +119,7 @@ export default function ExperiencePage() {
                 December 2023 – Present
               </span>
               <span className="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider">
-                Remote Role
+                Remote · Full-time
               </span>
             </div>
             <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 dark:text-white">
@@ -108,7 +127,7 @@ export default function ExperiencePage() {
             </h2>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-gray-600 dark:text-gray-400 mt-1">
               <span className="flex items-center gap-1 text-blue-600 dark:text-blue-400">
-                <Building2 size={16} /> Confidential Client
+                <Building2 size={16} /> Dubai-based company
               </span>
               <span className="flex items-center gap-1">
                 <MapPin size={16} /> Dubai, UAE (Remote)
@@ -124,13 +143,13 @@ export default function ExperiencePage() {
           </h3>
           <ul className="space-y-2">
             {[
-              "Architect and deliver full-stack features across the complete SDLC — from requirements analysis and system design through testing, deployment, and post-launch maintenance.",
-              "Build responsive, performant user interfaces using React.js and Next.js, paired with robust Node.js/Express.js backend services consumed via REST and GraphQL APIs.",
-              "Implement secure authentication and role-based access control (RBAC) with JWT and Passport.js, safeguarding sensitive business data across multiple platforms.",
-              "Integrate third-party services including Stripe for payments, Twilio for SMS/WhatsApp, and Brevo/SendGrid for transactional email workflows.",
-              "Optimize database queries and API response times, reducing average page load by 35% across deployed platforms.",
-              "Manage production environments on Linux VPS servers using Nginx, PM2, and SSL configuration, ensuring 99%+ uptime.",
-              "Participate in Agile sprint planning, daily standups, code reviews, and technical design discussions within a fully remote international team."
+              "Refactored the structure of 6+ production products, reorganizing folders, splitting large files into reusable components and services, and removing duplicated logic, so the codebases are easier to maintain and extend.",
+              "Improved performance across these projects by optimizing database queries, API response times and frontend rendering, reducing average page load by 35% across deployed platforms.",
+              "Review teammates' code and improve existing code for readability, consistency and reliability, setting shared patterns the team follows in new features.",
+              "Deliver full-stack features across the whole lifecycle, from requirements and system design through testing, deployment and post-launch maintenance, using React and Next.js on top of Node.js/Express services with REST and GraphQL APIs.",
+              "Integrate a wide range of third-party services: notification systems (email, plus WhatsApp and SMS through direct Meta and Twilio integrations), finance and HR services, and AI models from providers such as OpenAI, Anthropic (Claude) and Google.",
+              "Run production on Linux VPS servers with Nginx, PM2 and SSL, keeping 99%+ uptime.",
+              "Work in Agile sprints with planning, daily standups, code reviews and design discussions in a fully remote team."
             ].map((bullet, idx) => (
               <li key={idx} className="flex items-start gap-2.5 text-sm text-gray-700 dark:text-gray-300">
                 <CheckCircle size={16} className="text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />

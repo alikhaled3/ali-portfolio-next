@@ -9,6 +9,8 @@ module.exports = {
   basePath,
   trailingSlash: true,
   images: { unoptimized: true },
+  // Hide the floating Next.js dev indicator in the corner during `next dev`.
+  devIndicators: false,
   // Read by src/lib/asset.ts to prefix files from /public.
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };
