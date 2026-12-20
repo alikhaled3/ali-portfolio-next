@@ -36,13 +36,13 @@ function Ext({ href, children }: { href: string; children: ReactNode }) {
 const ROLES: Role[] = [
   {
     role: "Full-Stack Developer",
-    company: "Dubai-based company",
-    period: "Dec 2023 – Present",
+    company: "dopamine (Dubai-based)",
+    period: "Dec 2024 – Present",
     current: true,
     location: "Remote, full-time",
     points: [
-      "Refactored the structure of 6+ production products into reusable components and services, so they are easier to maintain and extend.",
-      "Cut average page load by 35% by optimizing database queries, API response times and frontend rendering.",
+      "Refactored the structure of 6+ production products (ERP, CRM and medical systems) into reusable components and services, so they are easier to maintain and extend.",
+      "Improved performance and ran code reviews across these products, cutting average page load by 35% through faster database queries, API responses and frontend rendering.",
       "Integrate notifications (email, WhatsApp and SMS through Meta and Twilio), finance and HR services, and AI models from OpenAI, Anthropic and Google.",
       "Run production on Linux VPS servers with Nginx, PM2 and SSL, keeping 99%+ uptime.",
     ],

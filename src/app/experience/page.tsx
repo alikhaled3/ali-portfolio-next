@@ -116,7 +116,7 @@ export default function ExperiencePage() {
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
-                December 2023 – Present
+                December 2024 – Present
               </span>
               <span className="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider">
                 Remote · Full-time
@@ -127,7 +127,7 @@ export default function ExperiencePage() {
             </h2>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-gray-600 dark:text-gray-400 mt-1">
               <span className="flex items-center gap-1 text-blue-600 dark:text-blue-400">
-                <Building2 size={16} /> Dubai-based company
+                <Building2 size={16} /> dopamine (Dubai-based)
               </span>
               <span className="flex items-center gap-1">
                 <MapPin size={16} /> Dubai, UAE (Remote)
@@ -143,7 +143,7 @@ export default function ExperiencePage() {
           </h3>
           <ul className="space-y-2">
             {[
-              "Refactored the structure of 6+ production products, reorganizing folders, splitting large files into reusable components and services, and removing duplicated logic, so the codebases are easier to maintain and extend.",
+              "Refactored the structure of 6+ production products (ERP, CRM and medical systems), reorganizing folders, splitting large files into reusable components and services, and removing duplicated logic, so the codebases are easier to maintain and extend.",
               "Improved performance across these projects by optimizing database queries, API response times and frontend rendering, reducing average page load by 35% across deployed platforms.",
               "Review teammates' code and improve existing code for readability, consistency and reliability, setting shared patterns the team follows in new features.",
               "Deliver full-stack features across the whole lifecycle, from requirements and system design through testing, deployment and post-launch maintenance, using React and Next.js on top of Node.js/Express services with REST and GraphQL APIs.",
