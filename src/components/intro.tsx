@@ -6,6 +6,7 @@ import { finishIntro, introShouldRun } from "@/lib/intro";
 
 const GREETING = "Hello, I'm ";
 const NAME = "Ali";
+const ROLE = "Full-stack developer";
 const FULL = GREETING + NAME;
 
 const TYPE_MS = 65; // per character
@@ -25,6 +26,7 @@ export default function Intro() {
   const backdrop = useRef<HTMLDivElement>(null);
   const greeting = useRef<HTMLSpanElement>(null);
   const name = useRef<HTMLSpanElement>(null);
+  const role = useRef<HTMLSpanElement>(null);
   const finished = useRef(false);
 
   useEffect(() => {
@@ -53,6 +55,7 @@ export default function Intro() {
       const dx = to.left + to.width / 2 - (from.left + from.width / 2);
       const dy = to.top + to.height / 2 - (from.top + from.height / 2);
       stops.push(animate(greeting.current, { opacity: 0, filter: "blur(8px)", x: -24 }, { duration: 0.35, ease: "easeIn" }));
+      if (role.current) stops.push(animate(role.current, { opacity: 0, filter: "blur(8px)", y: 8 }, { duration: 0.3, ease: "easeIn" }));
       stops.push(animate(name.current, { x: dx, y: dy, scale }, { duration: 0.9, ease: EASE, delay: 0.15 }));
       const bg = animate(backdrop.current, { opacity: 0 }, { duration: 0.7, ease: "easeInOut", delay: 0.35 });
       stops.push(bg);
@@ -95,6 +98,14 @@ export default function Intro() {
           {shownName}
         </span>
         {typing && <span className="intro-caret" />}
+        {/* the role, small and under the line; it appears once the name is typed and leaves with the greeting */}
+        <span
+          ref={role}
+          className="absolute left-0 right-0 top-full mt-3 sm:mt-4 text-center text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-gray-500 dark:text-gray-400 transition-[opacity,transform] duration-500"
+          style={{ opacity: typing ? 0 : 1, transform: typing ? "translateY(6px)" : "none" }}
+        >
+          {ROLE}
+        </span>
       </p>
     </div>
   );
